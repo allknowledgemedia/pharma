@@ -1,0 +1,12 @@
+services:
+  sunova-pharma-saas:
+    build: .
+    container_name: sunova-pharma-saas
+    restart: unless-stopped
+    env_file:
+      - .env
+    ports:
+      - "127.0.0.1:4200:4200"
+    volumes:
+      - ./data:/app/data
+      - ./uploads:/app/uploads
